@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METFOX — Redirecting...</title>
+<link rel="icon" href="https://umbphotos.ag/images/21ef2433a8c899057453b8e522bdc4da.jpg" type="image/jpeg">
+<meta name="robots" content="noindex">
+<noscript><meta http-equiv="refresh" content="3;url=https://t.me/YOUR_LINK"></noscript>
+<style>
+  :root {
+    --bg: #07070a;
+    --card: #121217;
+    --line: #2a2a32;
+    --text: #f2f2f5;
+    --muted: #8b8b96;
+    --red: #d62828;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+  }
+  #matrix { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    padding: 36px 24px 30px;
+    background: rgba(18, 18, 23, .96);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  }
+  .logo-wrap {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+  }
+  .logo {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    border: 3px solid #26262e;
+  }
+  .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--red);
+    border-right-color: rgba(214, 40, 40, .35);
+    animation: spin 1s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  h1 { margin: 0; font-size: 26px; letter-spacing: 5px; font-weight: 600; }
+  .status {
+    margin: 10px 0 22px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .dots::after {
+    content: "";
+    animation: dots 1.4s steps(4, end) infinite;
+  }
+  @keyframes dots {
+    0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; }
+  }
+  .bar {
+    height: 4px;
+    border-radius: 4px;
+    background: #23232b;
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #7a1313, var(--red));
+    animation: load 3s ease-in-out forwards;
+  }
+  @keyframes load { to { width: 100%; } }
+  .manual {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .manual a { color: var(--red); text-decoration: none; }
+  .manual a:hover { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring, .dots::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<main class="card">
+  <div class="logo-wrap">
+    <div class="ring"></div>
+    <img class="logo" src="https://umbphotos.ag/images/21ef2433a8c899057453b8e522bdc4da.jpg" alt="METFOX">
+  </div>
+  <h1>METFOX</h1>
+  <p class="status">Redirecting<span class="dots"></span></p>
+  <div class="bar"><i></i></div>
+  <p class="manual">Не перешло? <a id="manual" href="https://t.me/YOUR_LINK">Нажмите здесь</a></p>
+</main>
+
+<script>
+  // ====== НАСТРОЙКИ ======
+  var TARGET = "https://t.me/YOUR_LINK"; // ← сюда ваша верная ссылка
+  var DELAY  = 3000;                     // задержка в мс (3000 = 3 секунды)
+  // =======================
+
+  document.getElementById('manual').href = TARGET;
+  setTimeout(function () { window.location.replace(TARGET); }, DELAY);
+
+  // Matrix rain
+  (function () {
+    var canvas = document.getElementById('matrix');
+    var ctx = canvas.getContext('2d');
+    var chars = 'metfox'.split('');
+    var size = 18, cols, drops, w, h;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resize() {
+      var dpr = window.devicePixelRatio || 1;
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(w / size);
+      drops = Array.from({ length: cols }, function () { return Math.random() * -50; });
+      ctx.fillStyle = '#07070a';
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    function draw() {
+      ctx.fillStyle = 'rgba(7, 7, 10, 0.12)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.font = 'bold ' + size + 'px monospace';
+      for (var i = 0; i < cols; i++) {
+        var ch = chars[Math.floor(Math.random() * chars.length)];
+        var y = drops[i] * size;
+        ctx.fillStyle = 'rgba(214, 40, 40, 0.55)';
+        ctx.fillText(ch, i * size, y);
+        if (y > h && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 0.5;
+      }
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    if (!reduce) setInterval(draw, 50);
+  })();
+</script>
+</body>
+</html>
